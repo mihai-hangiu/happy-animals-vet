@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Animal's Vet — Cabinet Veterinar București</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-mist: #dbeafe;
+      --indigo: #4f46e5;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --green: #10b981;
+      --green-light: #d1fae5;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Geist', -apple-system, sans-serif;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);color:var(--slate-900);background:var(--white);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block;object-fit:cover}
+    a{color:inherit;text-decoration:none}
+    button{cursor:pointer;border:none;font-family:inherit}
+    .w{max-width:1180px;margin:0 auto;padding:0 24px}
+    .sr{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .sr.v{opacity:1;transform:none}
+    .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--slate-100)}
+    .nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .n-brand{display:flex;align-items:center;gap:10px}
+    .n-mark{width:36px;height:36px;background:var(--blue);border-radius:10px;display:grid;place-items:center;color:white;font-size:18px}
+    .n-name{font-family:var(--font-display);font-size:1.2rem;color:var(--slate-900)}
+    .n-links{display:flex;gap:28px;list-style:none}
+    .n-links a{font-size:.88rem;font-weight:500;color:var(--slate-500);transition:color .2s}
+    .n-links a:hover{color:var(--blue)}
+    .n-cta{background:var(--blue);color:white;font-weight:600;font-size:.85rem;padding:9px 20px;border-radius:100px;transition:all .25s}
+    .n-cta:hover{background:var(--blue-dark);transform:translateY(-1px)}
+    .hb{display:none;background:none;padding:6px;flex-direction:column;gap:4px}
+    .hb span{width:20px;height:2px;background:var(--slate-700);border-radius:2px}
+
+    /* HERO */
+    .hero{padding:80px 0 60px;background:linear-gradient(180deg,var(--blue-light) 0%,var(--white) 100%);position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;top:40px;right:-60px;width:400px;height:400px;background:var(--blue-mist);border-radius:50%;opacity:.4;filter:blur(80px)}
+    .hero .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+    .hero-chip{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);color:var(--green);font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:20px}
+    .hero-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+    .hero h1{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.12;margin-bottom:18px;color:var(--slate-900);font-weight:400}
+    .hero h1 b{color:var(--blue);font-weight:400}
+    .hero-p{color:var(--slate-500);font-size:1.05rem;max-width:460px;margin-bottom:28px}
+    .hero-row{display:flex;gap:12px;flex-wrap:wrap}
+    .b-blue{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:white;font-weight:600;font-size:.95rem;padding:14px 28px;border-radius:var(--r-md);transition:all .25s;box-shadow:0 1px 3px rgba(37,99,235,.2)}
+    .b-blue:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.25)}
+    .b-ghost{display:inline-flex;align-items:center;gap:6px;color:var(--slate-700);font-weight:600;font-size:.95rem;padding:14px 24px;border-radius:var(--r-md);border:1px solid var(--slate-300);transition:all .25s}
+    .b-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+    .hero-right{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .h-card{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--r-lg);padding:24px;transition:all .3s var(--ease)}
+    .h-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.05);transform:translateY(-3px)}
+    .h-card:first-child{grid-column:span 2;display:flex;align-items:center;gap:20px}
+    .h-card-icon{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+    .h-card:nth-child(1) .h-card-icon{background:var(--blue-light);color:var(--blue)}
+    .h-card:nth-child(2) .h-card-icon{background:var(--green-light)}
+    .h-card:nth-child(3) .h-card-icon{background:#fef3c7}
+    .h-card-t{font-weight:700;font-size:.9rem;margin-bottom:4px}
+    .h-card-d{font-size:.82rem;color:var(--slate-500);line-height:1.5}
+    .h-card:first-child .h-card-t{margin-bottom:2px}
+
+    /* TRUST */
+    .trust{padding:32px 0;border-top:1px solid var(--slate-100);border-bottom:1px solid var(--slate-100)}
+    .trust .w{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--slate-500);font-weight:500}
+    .trust-item .num{font-family:var(--font-display);font-size:1.4rem;color:var(--slate-900)}
+
+    /* ABOUT */
+    .about{padding:100px 0;background:var(--slate-50)}
+    .about .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .a-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .a-img{border-radius:var(--r-lg);overflow:hidden}
+    .a-img img{width:100%;height:200px;transition:transform .5s}
+    .a-img:first-child{grid-column:span 2}
+    .a-img:first-child img{height:260px}
+    .a-img:hover img{transform:scale(1.04)}
+    .a-label{font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}
+    .a-title{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);margin:10px 0 16px;font-weight:400}
+    .a-p{color:var(--slate-500);margin-bottom:12px;font-size:.98rem}
+    .a-founder{display:flex;align-items:center;gap:14px;margin-top:24px;padding:16px;background:var(--white);border-radius:var(--r-lg);border:1px solid var(--slate-100)}
+    .a-f-ava{width:48px;height:48px;border-radius:50%;background:var(--blue-light);display:grid;place-items:center;font-size:20px}
+    .a-f-name{font-weight:700;font-size:.9rem}
+    .a-f-role{font-size:.78rem;color:var(--slate-500)}
+
+    /* SERVICES */
+    .services{padding:100px 0}
+    .s-head{text-align:center;margin-bottom:48px}
+    .s-head .a-label{display:block;margin-bottom:8px}
+    .s-head h2{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:400}
+    .s-head p{color:var(--slate-500);max-width:480px;margin:10px auto 0}
+    .s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .sc{background:var(--slate-50);border:1px solid var(--slate-100);border-radius:var(--r-lg);padding:28px 24px;transition:all .3s var(--ease)}
+    .sc:hover{background:var(--white);box-shadow:0 8px 30px rgba(0,0,0,.04);transform:translateY(-4px);border-color:var(--blue-mist)}
+    .sc-icon{width:48px;height:48px;border-radius:var(--r-md);display:grid;place-items:center;font-size:22px;margin-bottom:16px;background:var(--blue-light)}
+    .sc:nth-child(2) .sc-icon{background:#fef3c7}
+    .sc:nth-child(3) .sc-icon{background:var(--green-light)}
+    .sc:nth-child(4) .sc-icon{background:#fce7f3}
+    .sc:nth-child(5) .sc-icon{background:var(--blue-light)}
+    .sc:nth-child(6) .sc-icon{background:#fef3c7}
+    .sc-t{font-weight:700;font-size:1rem;margin-bottom:8px}
+    .sc-d{font-size:.88rem;color:var(--slate-500);line-height:1.65}
+
+    /* EQUIPMENT */
+    .equip{padding:100px 0;background:var(--slate-900);color:white}
+    .eq-head{text-align:center;margin-bottom:48px}
+    .eq-head .a-label{color:var(--blue-mist)}
+    .eq-head h2{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);margin-top:8px;font-weight:400}
+    .eq-head p{color:var(--slate-500);max-width:480px;margin:10px auto 0}
+    .eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .eq{display:flex;gap:16px;padding:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:var(--r-lg);transition:all .3s var(--ease)}
+    .eq:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+    .eq-i{width:44px;height:44px;border-radius:var(--r-md);background:rgba(37,99,235,.15);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+    .eq-n{font-weight:700;font-size:.9rem;color:var(--blue-mist);margin-bottom:4px}
+    .eq-d{font-size:.82rem;color:var(--slate-500);line-height:1.6}
+
+    /* CTA */
+    .cta-sec{padding:80px 0;background:var(--blue);color:white;text-align:center;position:relative;overflow:hidden}
+    .cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.08),transparent 50%)}
+    .cta-sec h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;margin-bottom:12px;position:relative}
+    .cta-sec p{opacity:.85;margin-bottom:28px;font-size:1.05rem;position:relative}
+    .b-white{display:inline-flex;align-items:center;gap:8px;background:white;color:var(--blue);font-weight:700;font-size:1rem;padding:16px 32px;border-radius:var(--r-md);transition:all .25s;box-shadow:0 4px 16px rgba(0,0,0,.1);position:relative}
+    .b-white:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+
+    /* CONTACT */
+    .contact{padding:100px 0;background:var(--slate-50)}
+    .contact .w{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+    .c-label{font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}
+    .c-title{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);margin:8px 0 16px;font-weight:400}
+    .c-items{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+    .ci{display:flex;align-items:center;gap:14px;padding:16px;background:var(--white);border:1px solid var(--slate-100);border-radius:var(--r-lg);transition:all .3s}
+    .ci:hover{border-color:var(--blue-mist);box-shadow:0 2px 12px rgba(0,0,0,.03)}
+    .ci-ic{width:42px;height:42px;border-radius:var(--r-md);background:var(--blue-light);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+    .ci-l{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-500)}
+    .ci-v{font-weight:700;font-size:.92rem}
+    .ci-s{font-size:.8rem;color:var(--slate-500)}
+    .c-map{border-radius:var(--r-xl);overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06);aspect-ratio:4/3}
+    .c-map iframe{width:100%;height:100%;border:0}
+
+    /* FOOTER */
+    .foot{background:var(--slate-900);color:var(--slate-500);padding:32px 0}
+    .foot .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .foot-brand{font-family:var(--font-display);color:white;font-size:1rem}
+    .foot-copy{font-size:.8rem}
+    .foot-links{display:flex;gap:20px;list-style:none}
+    .foot-links a{font-size:.8rem;transition:color .2s}
+    .foot-links a:hover{color:var(--blue-mist)}
+
+    /* MOB */
+    .mo{position:fixed;inset:0;z-index:200;background:rgba(255,255,255,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;pointer-events:none;transition:opacity .3s}
+    .mo.open{opacity:1;pointer-events:all}
+    .mo a{font-family:var(--font-display);font-size:1.4rem}
+    .mo a:hover{color:var(--blue)}
+    .mo-x{position:absolute;top:20px;right:24px;background:none;font-size:1.8rem;color:var(--slate-900)}
+
+    @media(max-width:1024px){
+      .hero .w{grid-template-columns:1fr;text-align:center}
+      .hero-p{margin:0 auto 28px}
+      .hero-row{justify-content:center}
+      .hero-right{max-width:500px;margin:30px auto 0}
+      .about .w{grid-template-columns:1fr;gap:40px}
+      .s-grid{grid-template-columns:repeat(2,1fr)}
+      .eq-grid{grid-template-columns:1fr}
+      .contact .w{grid-template-columns:1fr}
+    }
+    @media(max-width:768px){
+      .n-links,.n-cta{display:none}.hb{display:flex}
+      .s-grid{grid-template-columns:1fr}
+      .hero-right{grid-template-columns:1fr}
+      .h-card:first-child{grid-column:span 1}
+      .a-imgs{grid-template-columns:1fr}
+      .a-img:first-child{grid-column:span 1}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="w">
+    <a href="#" class="n-brand"><div class="n-mark">🐾</div><div class="n-name">Happy Animal's Vet</div></a>
+    <ul class="n-links">
+      <li><a href="#despre">Despre</a></li><li><a href="#servicii">Servicii</a></li>
+      <li><a href="#dotari">Dotări</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:0762290303" class="n-cta">📞 Programare</a>
+    <button class="hb" id="hb"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mo" id="mo">
+  <button class="mo-x" id="mx">&times;</button>
+  <a href="#despre" onclick="cm()">Despre</a><a href="#servicii" onclick="cm()">Servicii</a>
+  <a href="#dotari" onclick="cm()">Dotări</a><a href="#contact" onclick="cm()">Contact</a>
+  <a href="tel:0762290303" class="b-blue" onclick="cm()">📞 Sună</a>
+</div>
+
+<section class="hero">
+  <div class="w">
+    <div>
+      <div class="hero-chip sr v">Cabinet veterinar activ</div>
+      <h1 class="sr v">Îngrijire medicală <b>de încredere</b> pentru animalul tău</h1>
+      <p class="hero-p sr v">Cabinet veterinar complet în Sector 3, București. Consultații, analize, stomatologie, farmacie și cosmetică — din 2010.</p>
+      <div class="hero-row sr v">
+        <a href="tel:0762290303" class="b-blue">📞 0762 290 303</a>
+        <a href="#servicii" class="b-ghost">Servicii →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="h-card sr v">
+        <div class="h-card-icon">🏥</div>
+        <div><div class="h-card-t">Cabinet complet echipat</div><div class="h-card-d">Consultații, laborator, farmacie și pet shop într-un singur loc.</div></div>
+      </div>
+      <div class="h-card sr v d1">
+        <div class="h-card-icon">🔬</div>
+        <div class="h-card-t">Analize rapide</div>
+        <div class="h-card-d">Rezultate biochimice și hematologice în cabinet.</div>
+      </div>
+      <div class="h-card sr v d2">
+        <div class="h-card-icon">💛</div>
+        <div class="h-card-t">15+ ani</div>
+        <div class="h-card-d">Experiență și dedicare din 2010.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="w">
+    <div class="trust-item"><span class="num">15+</span> Ani experiență</div>
+    <div class="trust-item"><span class="num">10.000+</span> Pacienți</div>
+    <div class="trust-item"><span class="num">6</span> Categorii servicii</div>
+    <div class="trust-item"><span class="num">2010</span> Anul înființării</div>
+  </div>
+</section>
+
+<section class="about" id="despre">
+  <div class="w">
+    <div class="a-imgs">
+      <div class="a-img sr"><img src="https://images.unsplash.com/photo-1629740067905-bd3f515aa739?w=800&q=80" alt="Veterinar" /></div>
+      <div class="a-img sr d1"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=500&q=80" alt="Pisică" /></div>
+      <div class="a-img sr d2"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&q=80" alt="Câine" /></div>
+    </div>
+    <div>
+      <div class="a-label sr">Despre noi</div>
+      <h2 class="a-title sr">Profesionalism și empatie din 2010</h2>
+      <p class="a-p sr">Am deschis cabinetul din dorința de a ajuta animalele aflate în suferință. Credem cu tărie că prevenirea este mai ușoară decât tratarea.</p>
+      <p class="a-p sr">Echipa noastră de medici veterinari profesioniști este dotată cu aparatură de ultimă generație pentru diagnostic și tratament de calitate.</p>
+      <div class="a-founder sr">
+        <div class="a-f-ava">👩‍⚕️</div>
+        <div><div class="a-f-name">Dr. Sabina Riciu</div><div class="a-f-role">Fondator & Medic Veterinar Principal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicii">
+  <div class="w">
+    <div class="s-head">
+      <span class="a-label sr">Servicii</span>
+      <h2 class="sr">Servicii veterinare complete</h2>
+      <p class="sr">De la prevenție la tratamente specializate.</p>
+    </div>
+    <div class="s-grid">
+      <div class="sc sr"><div class="sc-icon">🩺</div><div class="sc-t">Consultații & Tratamente</div><div class="sc-d">Consultații generale, deparazitări, vaccinări, tratamente injectabile și perfuzabile.</div></div>
+      <div class="sc sr d1"><div class="sc-icon">🔬</div><div class="sc-t">Analize de Laborator</div><div class="sc-d">Examene biochimice și hematologice în cabinet, colaborare cu laboratoare externe.</div></div>
+      <div class="sc sr d2"><div class="sc-icon">🦷</div><div class="sc-t">Stomatologie</div><div class="sc-d">Detartraj, extracții, tratamente orale pentru sănătatea dentară.</div></div>
+      <div class="sc sr d3"><div class="sc-icon">✂️</div><div class="sc-t">Cosmetică</div><div class="sc-d">Tuns, spălat, curățat urechi, tăiat unghii — grooming complet.</div></div>
+      <div class="sc sr d4"><div class="sc-icon">💊</div><div class="sc-t">Farmacie</div><div class="sc-d">Medicamente și suplimente prescrise conform diagnosticului.</div></div>
+      <div class="sc sr d5"><div class="sc-icon">🛒</div><div class="sc-t">Pet Shop</div><div class="sc-d">Hrană, accesorii, zgărzi, lese, litiere, cuști de transport.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="equip" id="dotari">
+  <div class="w">
+    <div class="eq-head">
+      <span class="a-label sr">Dotări</span>
+      <h2 class="sr">Echipamente medicale profesionale</h2>
+      <p class="sr">Tehnologie modernă pentru diagnostice precise.</p>
+    </div>
+    <div class="eq-grid">
+      <div class="eq sr"><div class="eq-i">🧪</div><div><div class="eq-n">Analizor Biochimic RT-1904C</div><div class="eq-d">Analize biochimice rapide, direct în cabinet.</div></div></div>
+      <div class="eq sr d1"><div class="eq-i">💡</div><div><div class="eq-n">Bioptron</div><div class="eq-d">Terapie cu lumină pentru stimularea imunității și vindecarea rapidă.</div></div></div>
+      <div class="eq sr d2"><div class="eq-i">👂</div><div><div class="eq-n">Otoscop Portabil</div><div class="eq-d">Examinarea completă a timpanului și urechii exterioare.</div></div></div>
+      <div class="eq sr d3"><div class="eq-i">🔦</div><div><div class="eq-n">Lampă Dermatologică Wood</div><div class="eq-d">Diagnostic dermatologic precis cu radiație UVA.</div></div></div>
+      <div class="eq sr d4"><div class="eq-i">🫀</div><div><div class="eq-n">Stetoscoape Littmann</div><div class="eq-d">Ascultație cardiacă și pulmonară de înaltă sensibilitate.</div></div></div>
+      <div class="eq sr d5"><div class="eq-i">🏥</div><div><div class="eq-n">Cabinet Complet</div><div class="eq-d">Instrumentar chirurgical, sterilizare, masă de consultații.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="w">
+    <h2 class="sr">Programează o consultație astăzi</h2>
+    <p class="sr">Sănătatea animalului tău este prioritatea noastră.</p>
+    <a href="tel:0762290303" class="b-white sr">📞 0762 290 303</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="w">
+    <div>
+      <div class="c-label sr">Contact</div>
+      <h2 class="c-title sr">Unde ne găsiți</h2>
+      <p class="a-p sr">Cabinetul nostru este situat central, în zona Piața Unirii — Timpuri Noi.</p>
+      <div class="c-items">
+        <div class="ci sr"><div class="ci-ic">📍</div><div><div class="ci-l">Adresa</div><div class="ci-v">Bd. Mircea Vodă, nr. 36</div><div class="ci-s">Bl. M6, sc. 1, ap. 3, Sector 3</div></div></div>
+        <div class="ci sr d1"><div class="ci-ic">📞</div><div><div class="ci-l">Telefon</div><div class="ci-v">0762 290 303</div><div class="ci-s">Secundar: 0733 201 773</div></div></div>
+        <div class="ci sr d2"><div class="ci-ic">✉️</div><div><div class="ci-l">Email</div><div class="ci-v">contact@happyanimals.ro</div></div></div>
+      </div>
+    </div>
+    <div class="c-map sr">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2849.4!2d26.1094!3d44.4234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDTCsDI1JzI0LjIiTiAyNsKwMDYnMzMuOCJF!5e0!3m2!1sro!2sro!4v1700000000000!5m2!1sro!2sro" allowfullscreen loading="lazy" title="Locație"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="w">
+    <div class="foot-brand">Happy Animal's Vet</div>
+    <div class="foot-copy">© 2010–2026 Happy Animal's Vet SRL</div>
+    <ul class="foot-links"><li><a href="#despre">Despre</a></li><li><a href="#servicii">Servicii</a></li><li><a href="#contact">Contact</a></li></ul>
+  </div>
+</footer>
+
+<script>
+document.getElementById('hb').addEventListener('click',()=>document.getElementById('mo').classList.add('open'));
+document.getElementById('mx').addEventListener('click',()=>document.getElementById('mo').classList.remove('open'));
+function cm(){document.getElementById('mo').classList.remove('open')}
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');o.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.sr').forEach(el=>o.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}));
+</script>
+</body>
+</html>

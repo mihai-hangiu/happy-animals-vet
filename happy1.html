@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Animal's Vet — Cabinet Veterinar București</title>
+  <meta name="description" content="Cabinet veterinar în București, sector 3. Consultații, chirurgie, stomatologie, analize de laborator, cosmetică, pet shop. Dr. Sabina Riciu și echipa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --clr-cream: #faf7f2;
+      --clr-warm-white: #fffdf9;
+      --clr-sand: #e8e0d4;
+      --clr-sage: #7a9e7e;
+      --clr-sage-dark: #5c7e60;
+      --clr-sage-light: #d4e6d6;
+      --clr-forest: #2d4a32;
+      --clr-bark: #3e2f23;
+      --clr-bark-light: #5a4a3a;
+      --clr-terracotta: #c17f59;
+      --clr-terracotta-light: #e8a882;
+      --clr-text: #2c2420;
+      --clr-text-muted: #7a7067;
+      --clr-overlay: rgba(45, 74, 50, 0.85);
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 40px;
+      --shadow-soft: 0 4px 24px rgba(44, 36, 32, 0.06);
+      --shadow-md: 0 8px 40px rgba(44, 36, 32, 0.10);
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--clr-text);
+      background: var(--clr-cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    /* ===== UTILITY ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clr-sage);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--clr-bark);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--clr-text-muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pawPrint {
+      0% { opacity: 0; transform: scale(0) rotate(-15deg); }
+      60% { opacity: 0.15; transform: scale(1.1) rotate(-15deg); }
+      100% { opacity: 0.08; transform: scale(1) rotate(-15deg); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+    }
+    .navbar.scrolled {
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+      padding: 10px 0;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--clr-forest);
+    }
+    .nav-logo svg {
+      width: 38px;
+      height: 38px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--clr-bark-light);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--clr-sage);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--clr-forest); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--clr-sage);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 100px;
+      transition: background var(--transition), transform 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--clr-sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 8px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--clr-bark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--clr-cream) 0%, var(--clr-sage-light) 50%, var(--clr-cream) 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(122,158,126,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '🐾';
+      position: absolute;
+      bottom: 15%;
+      right: 8%;
+      font-size: 120px;
+      opacity: 0;
+      animation: pawPrint 2s 1.2s forwards;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding-top: 100px;
+      padding-bottom: 80px;
+    }
+    .hero-content {
+      animation: fadeUp 0.9s ease forwards;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(122, 158, 126, 0.12);
+      color: var(--clr-sage-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-badge span { font-size: 1rem; }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      color: var(--clr-bark);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--clr-sage);
+      position: relative;
+    }
+    .hero-title em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--clr-sage-light);
+      border-radius: 4px;
+      z-index: -1;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--clr-text-muted);
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--clr-sage);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 100px;
+      transition: all var(--transition);
+      box-shadow: 0 4px 16px rgba(122,158,126,0.3);
+    }
+    .btn-primary:hover {
+      background: var(--clr-sage-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(122,158,126,0.35);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--clr-bark);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 28px;
+      border-radius: 100px;
+      border: 2px solid var(--clr-sand);
+      transition: all var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--clr-sage);
+      color: var(--clr-sage-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      animation: scaleIn 1s 0.3s ease forwards;
+      opacity: 0;
+    }
+    .hero-card {
+      background: var(--clr-warm-white);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--clr-sage), var(--clr-terracotta));
+    }
+    .hero-illustration {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--clr-sage-light), rgba(193,127,89,0.15));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 140px;
+      position: relative;
+    }
+    .hero-float-card {
+      position: absolute;
+      background: white;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      animation: float 5s ease-in-out infinite;
+    }
+    .hero-float-card.card-1 {
+      top: 20px;
+      right: -20px;
+      animation-delay: 0s;
+    }
+    .hero-float-card.card-2 {
+      bottom: 40px;
+      left: -20px;
+      animation-delay: 1.5s;
+    }
+    .hero-float-card .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--clr-sage);
+    }
+    .hero-float-card .dot.orange { background: var(--clr-terracotta); }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      background: var(--clr-forest);
+      padding: 40px 0;
+    }
+    .stats-bar .container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .stat-item {
+      color: #fff;
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--clr-sage-light);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      padding: 100px 0;
+      background: var(--clr-warm-white);
+      position: relative;
+    }
+    .about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image {
+      background: linear-gradient(135deg, var(--clr-sage-light), var(--clr-sand));
+      border-radius: var(--radius-xl);
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid rgba(122,158,126,0.2);
+      border-radius: var(--radius-xl);
+    }
+    .about-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 140px;
+      height: 140px;
+      background: var(--clr-terracotta);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.3;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .about-text p {
+      color: var(--clr-text-muted);
+      margin-bottom: 20px;
+      font-size: 1.02rem;
+    }
+    .about-signature {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .about-signature-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--clr-sage-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .about-signature-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .about-signature-role {
+      font-size: 0.82rem;
+      color: var(--clr-text-muted);
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: 100px 0;
+      background: var(--clr-cream);
+      position: relative;
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .services-header .section-subtitle {
+      margin: 0 auto;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--clr-warm-white);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--clr-sage);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--clr-sage-light);
+    }
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+      background: var(--clr-sage-light);
+    }
+    .service-card:nth-child(2) .service-icon { background: rgba(193,127,89,0.15); }
+    .service-card:nth-child(3) .service-icon { background: rgba(212,230,214,0.6); }
+    .service-card:nth-child(4) .service-icon { background: rgba(193,127,89,0.12); }
+    .service-card:nth-child(5) .service-icon { background: var(--clr-sage-light); }
+    .service-card:nth-child(6) .service-icon { background: rgba(193,127,89,0.18); }
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--clr-bark);
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--clr-text-muted);
+      line-height: 1.7;
+    }
+
+    /* ===== EQUIPMENT ===== */
+    .equipment {
+      padding: 100px 0;
+      background: var(--clr-forest);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .equipment::before {
+      content: '🐾';
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      font-size: 200px;
+      opacity: 0.03;
+      transform: rotate(-20deg);
+    }
+    .equipment-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .equipment-header .section-label { color: var(--clr-sage-light); }
+    .equipment-header .section-title { color: #fff; }
+    .equipment-header .section-subtitle { color: rgba(255,255,255,0.6); margin: 0 auto; }
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .equip-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      transition: all var(--transition);
+    }
+    .equip-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+    .equip-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .equip-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--clr-sage-light);
+    }
+    .equip-desc {
+      font-size: 0.85rem;
+      opacity: 0.6;
+      line-height: 1.65;
+    }
+
+    /* ===== PHILOSOPHY ===== */
+    .philosophy {
+      padding: 100px 0;
+      background: var(--clr-warm-white);
+      text-align: center;
+    }
+    .philosophy-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      color: var(--clr-bark);
+      max-width: 800px;
+      margin: 0 auto 28px;
+      line-height: 1.35;
+      position: relative;
+    }
+    .philosophy-quote::before {
+      content: '"';
+      font-size: 6rem;
+      color: var(--clr-sage-light);
+      position: absolute;
+      top: -40px;
+      left: -20px;
+      line-height: 1;
+      font-family: var(--font-display);
+    }
+    .philosophy-author {
+      color: var(--clr-text-muted);
+      font-size: 0.95rem;
+    }
+    .philosophy-author strong {
+      color: var(--clr-sage-dark);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      padding: 100px 0;
+      background: var(--clr-cream);
+    }
+    .contact .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      background: var(--clr-warm-white);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      transition: all var(--transition);
+      border: 1px solid transparent;
+    }
+    .contact-card:hover {
+      border-color: var(--clr-sage-light);
+      box-shadow: var(--shadow-soft);
+    }
+    .contact-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--clr-sage-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .contact-card-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-text-muted);
+      margin-bottom: 4px;
+    }
+    .contact-card-value {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--clr-bark);
+    }
+    .contact-card-extra {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .contact-map {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 1;
+      background: var(--clr-sand);
+    }
+    .contact-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--clr-bark);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 0 32px;
+    }
+    .footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo svg { width: 28px; height: 28px; }
+    .footer-text {
+      font-size: 0.85rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: #fff; }
+
+    /* ===== MOBILE NAV OVERLAY ===== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(250, 247, 242, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .mobile-nav.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--clr-bark);
+      transition: color 0.3s;
+    }
+    .mobile-nav a:hover { color: var(--clr-sage); }
+    .mobile-nav-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      font-size: 2rem;
+      color: var(--clr-bark);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero .container { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-desc { margin: 0 auto 36px; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { max-width: 400px; margin: 0 auto; }
+      .hero::after { display: none; }
+      .about .container { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact .container { grid-template-columns: 1fr; }
+      .stats-bar .container { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .equipment-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.4rem; }
+      .stats-bar .container { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+      .stat-number { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="12" fill="#7a9e7e"/>
+        <text x="20" y="28" text-anchor="middle" font-size="22">🐾</text>
+      </svg>
+      Happy Animal's Vet
+    </a>
+    <ul class="nav-links">
+      <li><a href="#despre">Despre noi</a></li>
+      <li><a href="#servicii">Servicii</a></li>
+      <li><a href="#dotari">Dotări</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:0762290303" class="nav-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Sună acum
+    </a>
+    <button class="nav-hamburger" id="menuBtn" aria-label="Meniu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="menuClose">&times;</button>
+  <a href="#despre" onclick="closeMobile()">Despre noi</a>
+  <a href="#servicii" onclick="closeMobile()">Servicii</a>
+  <a href="#dotari" onclick="closeMobile()">Dotări</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:0762290303" class="btn-primary" onclick="closeMobile()">📞 Sună acum</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🏥</span> Din 2010, în slujba animalelor
+      </div>
+      <h1 class="hero-title">
+        Grija pentru <em>sănătatea</em> prietenului tău necuvântător
+      </h1>
+      <p class="hero-desc">
+        Cabinet veterinar complet în inima Bucureștiului. Consultații, chirurgie, stomatologie, analize de laborator și cosmetică — totul sub același acoperiș.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:0762290303" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Programare: 0762 290 303
+        </a>
+        <a href="#servicii" class="btn-secondary">
+          Serviciile noastre →
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-illustration">
+          🐕
+          <div class="hero-float-card card-1">
+            <div class="dot"></div>
+            Consultații zilnice
+          </div>
+          <div class="hero-float-card card-2">
+            <div class="dot orange"></div>
+            Analize în cabinet
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stat-item reveal">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Ani de experiență</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">10.000+</div>
+      <div class="stat-label">Pacienți tratați</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Categorii de servicii</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Dedicare și pasiune</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="despre">
+  <div class="container">
+    <div class="about-image-wrap reveal">
+      <div class="about-image">🩺</div>
+      <div class="about-accent">
+        Din<br/><strong>2010</strong>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">Despre noi</p>
+      <h2 class="section-title">Pasiune pentru medicina veterinară</h2>
+      <p>
+        Din dorința de a ajuta animalele aflate în suferință, am deschis cabinetul veterinar 
+        Happy Animal's Vet în octombrie 2010. Credem cu tărie că prevenirea unei 
+        afecțiuni este întotdeauna mai ușoară decât tratarea ei.
+      </p>
+      <p>
+        Recomandăm tuturor iubitorilor de animale controlul periodic, vaccinarea și 
+        menținerea igienei — acțiuni care protejează atât sănătatea animalelor, cât și pe cea a 
+        familiilor noastre.
+      </p>
+      <p>
+        Am reunit o echipă de medici veterinari profesioniști, dedicați, dotați cu aparatură 
+        modernă, pentru a oferi cea mai bună asistență medicală posibilă.
+      </p>
+      <div class="about-signature">
+        <div class="about-signature-avatar">👩‍⚕️</div>
+        <div>
+          <div class="about-signature-name">Dr. Sabina Riciu</div>
+          <div class="about-signature-role">Fondator & Medic Veterinar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="servicii">
+  <div class="container">
+    <div class="services-header reveal">
+      <p class="section-label">Servicii</p>
+      <h2 class="section-title">Tot ce are nevoie prietenul tău</h2>
+      <p class="section-subtitle">
+        De la consultații de rutină la intervenții complexe, cabinetul nostru acoperă o gamă completă de servicii veterinare.
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🩺</div>
+        <h3 class="service-name">Consultații & Tratamente</h3>
+        <p class="service-desc">Consultații generale, tratamente injectabile și perfuzabile, deparazitări interne și externe, vaccinări conform schemelor recomandate.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔬</div>
+        <h3 class="service-name">Analize de Laborator</h3>
+        <p class="service-desc">Examene biochimice și hematologice realizate în cabinet, examene parazitologice, colaborare cu laboratoare externe pentru investigații suplimentare.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🦷</div>
+        <h3 class="service-name">Stomatologie Veterinară</h3>
+        <p class="service-desc">Detartraj, extracții dentare, tratamente ale afecțiunilor orale. Sănătatea dentară este esențială pentru bunăstarea generală a animalului.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✂️</div>
+        <h3 class="service-name">Cosmetică Canină & Felină</h3>
+        <p class="service-desc">Tuns, spălat, curățat urechile, tăiat unghii. Servicii de îngrijire completă pentru un blăniș sănătos și fericit.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💊</div>
+        <h3 class="service-name">Farmacie Veterinară</h3>
+        <p class="service-desc">Medicamente și suplimente pentru animalele de companie, disponibile direct în cabinetul nostru, prescrise conform diagnosticului.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛒</div>
+        <h3 class="service-name">Pet Shop</h3>
+        <p class="service-desc">Hrană pentru câini, pisici și rozătoare, accesorii (zgărzi, lese, căsuțe, litiere, cuști de transport, colivii și multe altele).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EQUIPMENT ===== -->
+<section class="equipment" id="dotari">
+  <div class="container">
+    <div class="equipment-header reveal">
+      <p class="section-label">Dotări</p>
+      <h2 class="section-title">Tehnologie modernă în cabinet</h2>
+      <p class="section-subtitle">
+        Folosim echipamente profesionale pentru diagnostice precise și tratamente eficiente.
+      </p>
+    </div>
+    <div class="equipment-grid">
+      <div class="equip-card reveal">
+        <div class="equip-icon">🧪</div>
+        <div class="equip-name">Analizor Biochimic RT-1904C</div>
+        <div class="equip-desc">Analize biochimice realizate direct în cabinet, pentru rezultate rapide și precise.</div>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-icon">💡</div>
+        <div class="equip-name">Bioptron</div>
+        <div class="equip-desc">Lumină terapeutică ce stimulează sistemul imunitar pentru un proces de vindecare mai rapid.</div>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-icon">👂</div>
+        <div class="equip-name">Otoscop Portabil</div>
+        <div class="equip-desc">Soluție compactă și igienică pentru examinarea timpanului și a urechii exterioare.</div>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-icon">🔦</div>
+        <div class="equip-name">Lampă Dermatologică Wood</div>
+        <div class="equip-desc">Radiație UVA pentru diagnostic precis al afecțiunilor dermatologice și pigmentare.</div>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-icon">🫀</div>
+        <div class="equip-name">Stetoscoape Littmann</div>
+        <div class="equip-desc">Ascultație pulmonară și cardiacă cu sensibilitate acustică superioară.</div>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-icon">🏥</div>
+        <div class="equip-name">Cabinet Complet Echipat</div>
+        <div class="equip-desc">Masă de consultații, instrumentar chirurgical, sterilizare — totul pentru siguranța pacienților.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHILOSOPHY ===== -->
+<section class="philosophy reveal">
+  <div class="container">
+    <p class="section-label">Filosofia noastră</p>
+    <p class="philosophy-quote">
+      Prevenirea unei afecțiuni este întotdeauna mai ușor de realizat decât tratarea ei.
+    </p>
+    <p class="philosophy-author">
+      — <strong>Dr. Sabina Riciu</strong>, Fondator Happy Animal's Vet
+    </p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Suntem aici pentru voi</h2>
+      <p class="section-subtitle">
+        Nu ezitați să ne contactați pentru orice întrebare sau programare.
+      </p>
+      <div class="contact-info-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Adresa</div>
+            <div class="contact-card-value">Bd. Mircea Vodă, nr. 36</div>
+            <div class="contact-card-extra">Bl. M6, sc. 1, ap. 3, Sector 3, București<br/>Zona Piața Unirii — Timpuri Noi</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div>
+            <div class="contact-card-label">Telefon</div>
+            <div class="contact-card-value">0762 290 303</div>
+            <div class="contact-card-extra">Secundar: 0733 201 773</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-value">contact@happyanimals.ro</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🕐</div>
+          <div>
+            <div class="contact-card-label">Program</div>
+            <div class="contact-card-value">Luni — Vineri</div>
+            <div class="contact-card-extra">Contactați-ne telefonic pentru detalii</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-map reveal">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2849.4!2d26.1094!3d44.4234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDTCsDI1JzI0LjIiTiAyNsKwMDYnMzMuOCJF!5e0!3m2!1sro!2sro!4v1700000000000!5m2!1sro!2sro"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Locația cabinetului Happy Animal's Vet"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="12" fill="#7a9e7e"/>
+        <text x="20" y="28" text-anchor="middle" font-size="22">🐾</text>
+      </svg>
+      Happy Animal's Vet
+    </div>
+    <p class="footer-text">© 2010–2026 Happy Animal's Vet SRL. Toate drepturile rezervate.</p>
+    <ul class="footer-links">
+      <li><a href="#despre">Despre</a></li>
+      <li><a href="#servicii">Servicii</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav
+  const menuBtn = document.getElementById('menuBtn');
+  const menuClose = document.getElementById('menuClose');
+  const mobileNav = document.getElementById('mobileNav');
+
+  menuBtn.addEventListener('click', () => mobileNav.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+  function closeMobile() { mobileNav.classList.remove('open'); }
+
+  // Scroll reveal
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealElements.forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
